@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEventHandler } from 'react'
 import { createPortal } from 'react-dom'
 import type { Project } from '@/lib/content'
+import { ArrowUpRight } from 'lucide-react'
 
 const MIN_ZOOM = 1
 const MAX_ZOOM = 3
@@ -155,6 +156,17 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
                 </li>
               ))}
             </ul>
+            {project.link && (
+              <a
+                href={project.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                {project.link.label}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
       </div>

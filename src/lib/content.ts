@@ -2,6 +2,8 @@ import charterDisplayImg from '@/assets/charger-display-board.png'
 import embeddedBoardImg from '@/assets/embedded-control-schematic.png'
 import adhdPosterImg from '@/assets/adhd-mri-poster.jpg'
 import recidivismPosterImg from '@/assets/recidivism-bias-poster.jpg'
+import riscvLabImg from '@/assets/riscv-lab-simulator.jpg'
+import delugeImg from '@/assets/deluge-flood-sim.jpg'
 
 export const profile = {
   name: 'Saathvik Gubbala',
@@ -83,9 +85,38 @@ export type Project = {
   imageAlt: string
   description: string
   bullets: string[]
+  link?: { href: string; label: string }
 }
 
 export const projects: Project[] = [
+  {
+    name: 'RISC-V Lab: Interactive RV32I Simulator',
+    period: 'Oct 2026 – Nov 2026',
+    image: riscvLabImg,
+    imageAlt: 'RISC-V Lab simulator showing an assembly editor, a live single-cycle datapath diagram, and the register file',
+    description:
+      'A browser-based computer architecture lab: write RISC-V assembly and watch each instruction move through a live single-cycle datapath.',
+    bullets: [
+      'Built an RV32I simulation engine and assembler in TypeScript with pseudoinstructions, ECALL I/O, breakpoints, watchpoints, and exact step-back undo of registers and memory.',
+      'Designed an interactive 15-component datapath in React Flow with color-coded live buses and a stage-by-stage walkthrough (Fetch → Write-back) explained with real values.',
+      'Added a Monaco editor with RISC-V highlighting and hover docs, a 32-bit encoding/decoding viewer, a memory inspector, and a Web Worker run mode that keeps the UI responsive.'
+    ],
+    link: { href: 'https://risc-v-s-imulator.vercel.app/', label: 'Try it live' }
+  },
+  {
+    name: 'Deluge: Real-Time Flood Simulation',
+    period: 'Sep 2026 – Oct 2026',
+    image: delugeImg,
+    imageAlt: 'Deluge simulating Pittsburgh at the 1936 record flood crest, with downtown and the North Shore under water',
+    description:
+      'A browser-based flood simulator, built with Rohit K., that solves the 2-D shallow-water equations on the GPU over real USGS terrain.',
+    bullets: [
+      'Runs a WebGPU compute-shader solver at 60 fps and roughly 50–125× real time, with CFL-adaptive time steps and a per-cell water ledger that keeps mass-balance error near 10⁻⁷.',
+      'Lets users raise rivers to historic crests, add rainfall, build levees, and watch evacuation routes re-plan, across ten offline scenarios including Pittsburgh 1936 and Hurricane Harvey.',
+      'Validated against analytic solutions, USGS high-water marks, and FEMA flood zones, and estimates building damage, dollar loss, dam breaches, coastal surge, and 2050–2100 climate scenarios.'
+    ],
+    link: { href: 'https://deluge-ruby.vercel.app/?preset=pittsburgh', label: 'Try it live' }
+  },
   {
     name: 'STM32 Charger Display Interface',
     period: 'Sep 2026 – Present',
