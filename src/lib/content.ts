@@ -182,7 +182,7 @@ export const coursework: Course[] = [
   {
     code: '18-240',
     name: 'Structure & Design of Digital Systems',
-    semester: 'Planned Spring 2027',
+    semester: 'Spring 2027',
     description: 'FPGAs, Boolean algebra, combinational and sequential logic, computer arithmetic, processor design, assembly, HDL, and digital hardware implementation.'
   },
   {
@@ -230,7 +230,7 @@ export const coursework: Course[] = [
   {
     code: '15-122',
     name: 'Principles of Imperative Computation',
-    semester: 'Planned Spring 2027',
+    semester: 'Spring 2027',
     description: 'C programming, data structures, algorithms, program correctness, abstraction, complexity, modularity, debugging, and performance analysis.'
   }
 ]
