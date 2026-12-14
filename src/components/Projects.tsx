@@ -4,6 +4,7 @@ import { gsap, useGSAP } from '@/lib/gsap'
 import { projects, type Project } from '@/lib/content'
 import SpotlightCard from '@/components/SpotlightCard'
 import { ProjectModal } from '@/components/ProjectModal'
+import { ArrowUpRight } from 'lucide-react'
 
 export function Projects() {
   const gridRef = useRef<HTMLDivElement>(null)
@@ -104,6 +105,19 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
+              {project.link && (
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => e.stopPropagation()}
+                  className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/40 px-3.5 py-1.5 text-sm text-primary transition-colors hover:bg-primary/10"
+                >
+                  {project.link.label}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </SpotlightCard>
         ))}

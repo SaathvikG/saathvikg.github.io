@@ -2,6 +2,7 @@ import charterDisplayImg from '@/assets/charger-display-board.png'
 import embeddedBoardImg from '@/assets/embedded-control-schematic.png'
 import adhdPosterImg from '@/assets/adhd-mri-poster.jpg'
 import recidivismPosterImg from '@/assets/recidivism-bias-poster.jpg'
+import riscvLabImg from '@/assets/riscv-lab-simulator.jpg'
 
 export const profile = {
   name: 'Saathvik Gubbala',
@@ -83,9 +84,24 @@ export type Project = {
   imageAlt: string
   description: string
   bullets: string[]
+  link?: { href: string; label: string }
 }
 
 export const projects: Project[] = [
+  {
+    name: 'RISC-V Lab: Interactive RV32I Simulator',
+    period: 'Oct 2026 – Nov 2026',
+    image: riscvLabImg,
+    imageAlt: 'RISC-V Lab simulator showing an assembly editor, a live single-cycle datapath diagram, and the register file',
+    description:
+      'A browser-based computer architecture lab: write RISC-V assembly and watch each instruction move through a live single-cycle datapath.',
+    bullets: [
+      'Built an RV32I simulation engine and assembler in TypeScript with pseudoinstructions, ECALL I/O, breakpoints, watchpoints, and exact step-back undo of registers and memory.',
+      'Designed an interactive 15-component datapath in React Flow with color-coded live buses and a stage-by-stage walkthrough (Fetch → Write-back) explained with real values.',
+      'Added a Monaco editor with RISC-V highlighting and hover docs, a 32-bit encoding/decoding viewer, a memory inspector, and a Web Worker run mode that keeps the UI responsive.'
+    ],
+    link: { href: 'https://risc-v-s-imulator.vercel.app/', label: 'Try it live' }
+  },
   {
     name: 'STM32 Charger Display Interface',
     period: 'Sep 2026 – Present',
